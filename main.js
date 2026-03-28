@@ -1,8 +1,169 @@
 /* ============================================
-   THE EMPOWERED CRNA — Main Script
-   Handles: scroll reveals, nav behavior, 
-   form submissions, video embeds, testimonials
+   THE EMPOWERED CRNA — Main Script v2
+   Handles: hero particles, mouse glow, scroll 
+   reveals, nav, forms, videos, testimonials
    ============================================ */
+
+// ---- Hero Particle System ----
+const initParticles = () => {
+  const canvas = document.getElementById('heroParticles');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animFrame;
+
+  const resize = () => {
+    const wrapper = canvas.closest('.hero-wrapper');
+    if (!wrapper) return;
+    canvas.width = wrapper.offsetWidth;
+    canvas.height = wrapper.offsetHeight;
+  };
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 2 + 0.5;
+      this.speedX = (Math.random() - 0.5) * 0.4;
+      this.speedY = (Math.random() - 0.5) * 0.3;
+      this.opacity = Math.random() * 0.4 + 0.1;
+      this.fadeDir = Math.random() > 0.5 ? 1 : -1;
+      // Brand colors for particles
+      const colors = [
+        '0, 229, 160',   // teal
+        '107, 138, 255',  // periwinkle
+        '255, 255, 255',  // white
+      ];
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+
+      // Gentle fade pulsing
+      this.opacity += this.fadeDir * 0.002;
+      if (this.opacity > 0.5) this.fadeDir = -1;
+      if (this.opacity < 0.05) this.fadeDir = 1;
+
+      // Wrap around edges
+      if (this.x < -10) this.x = canvas.width + 10;
+      if (this.x > canvas.width + 10) this.x = -10;
+      if (this.y < -10) this.y = canvas.height + 10;
+      if (this.y > canvas.height + 10) this.y = -10;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+      ctx.fill();
+    }
+  }
+
+  // Create particles (density relative to area)
+  const count = Math.min(Math.floor((canvas.width * canvas.height) / 12000), 80);
+  for (let i = 0; i < count; i++) {
+    particles.push(new Particle());
+  }
+
+  // Draw connecting lines between nearby particles
+  const drawConnections = () => {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 150) {
+          const opacity = (1 - dist / 150) * 0.08;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  };
+
+  const animate = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p) => {
+      p.update();
+      p.draw();
+    });
+
+    drawConnections();
+    animFrame = requestAnimationFrame(animate);
+  };
+
+  animate();
+
+  // Cleanup when hero leaves viewport
+  const heroObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        if (!animFrame) animate();
+      } else {
+        cancelAnimationFrame(animFrame);
+        animFrame = null;
+      }
+    },
+    { threshold: 0 }
+  );
+
+  heroObserver.observe(canvas.closest('.hero-wrapper'));
+};
+
+initParticles();
+
+// ---- Mouse-Following Glow ----
+const initMouseGlow = () => {
+  const glow = document.getElementById('heroMouseGlow');
+  const wrapper = document.getElementById('heroWrapper');
+  if (!glow || !wrapper) return;
+
+  let mouseX = 0;
+  let mouseY = 0;
+  let currentX = 0;
+  let currentY = 0;
+
+  wrapper.addEventListener('mousemove', (e) => {
+    const rect = wrapper.getBoundingClientRect();
+    mouseX = e.clientX - rect.left - 200;
+    mouseY = e.clientY - rect.top - 200;
+  });
+
+  wrapper.addEventListener('mouseleave', () => {
+    glow.style.opacity = '0';
+  });
+
+  wrapper.addEventListener('mouseenter', () => {
+    glow.style.opacity = '1';
+  });
+
+  const smoothMove = () => {
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
+    glow.style.transform = `translate(${currentX}px, ${currentY}px)`;
+    requestAnimationFrame(smoothMove);
+  };
+
+  smoothMove();
+};
+
+initMouseGlow();
 
 // ---- Scroll Reveal with IntersectionObserver ----
 const revealObserver = new IntersectionObserver(
@@ -70,6 +231,70 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     window.scrollTo({ top: targetPos, behavior: 'smooth' });
   });
 });
+
+// ---- Hero Parallax on Scroll ----
+const heroContent = document.querySelector('.hero-content');
+const heroImage = document.querySelector('.hero-image');
+const heroWrapper = document.getElementById('heroWrapper');
+
+if (heroContent && heroImage && heroWrapper) {
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroHeight = heroWrapper.offsetHeight;
+
+    if (scrollY < heroHeight) {
+      const progress = scrollY / heroHeight;
+      heroContent.style.transform = `translateY(${scrollY * 0.15}px)`;
+      heroContent.style.opacity = 1 - progress * 0.8;
+      heroImage.style.transform = `translateY(${scrollY * 0.08}px)`;
+    }
+  }, { passive: true });
+}
+
+// ---- Animated Counter for Stats ----
+const animateCounters = () => {
+  const counters = document.querySelectorAll('.hero-stat-number');
+
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const el = entry.target;
+        const text = el.textContent.trim();
+
+        // Only animate numbers
+        const match = text.match(/^\$?([\d,]+)(M?\+?)$/);
+        if (!match) return;
+
+        const target = parseInt(match[1].replace(/,/g, ''));
+        const prefix = text.startsWith('$') ? '$' : '';
+        const suffix = match[2] || '';
+
+        let current = 0;
+        const increment = Math.ceil(target / 60);
+        const duration = 1500;
+        const stepTime = duration / (target / increment);
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = `${prefix}${current}${suffix}`;
+        }, stepTime);
+
+        counterObserver.unobserve(el);
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  counters.forEach((c) => counterObserver.observe(c));
+};
+
+animateCounters();
 
 // ---- Form Handling ----
 const handleFormSubmit = (formId, successId) => {

@@ -15,13 +15,16 @@
   <!-- ==================== NAVIGATION ==================== -->
   <nav class="nav" id="nav">
     <div class="container nav-inner">
-      <a href="#" class="nav-logo">Empowered<span>CRNA</span></a>
+      <a href="#" class="nav-logo">
+        <img src="/assets/logos/logo-navy.png" alt="The Empowered CRNA" />
+        <span class="nav-logo-text">The Empowered</span>
+      </a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#ebook">Free Ebook</a></li>
         <li><a href="#blog">Blog</a></li>
         <li><a href="#videos">Videos</a></li>
-        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="/webinar.html">FREE Webinar</a></li>
         <li><a href="#newsletter" class="btn btn-primary nav-cta">Subscribe</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
@@ -39,60 +42,74 @@
     <a href="#newsletter">Newsletter</a>
     <a href="#blog">Blog</a>
     <a href="#videos">Videos</a>
-    <a href="#testimonials">Testimonials</a>
+    <a href="/webinar.html">FREE Webinar</a>
     <a href="#newsletter" class="btn btn-primary" style="margin-top:1rem">Subscribe Now</a>
   </div>
 
   <!-- ==================== HERO ==================== -->
-  <section class="hero container" id="hero">
-    <div class="hero-content reveal">
-      <span class="eyebrow">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        By Leslie Awasom, CRNA
-      </span>
-      <h1>The Playbook for CRNAs Who Want <em>It All</em></h1>
-      <p class="hero-description">Over the years, I've learned countless lessons about building wealth, transforming my life, and creating freedom beyond the OR &mdash; lessons I wish someone had shared with me when I was just starting out.</p>
-      <div class="hero-buttons">
-        <a href="#ebook" class="btn btn-primary">
-          Get the Free Ebook
-          <span class="btn-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-          </span>
-        </a>
-        <a href="#about" class="btn btn-outline">Learn My Story</a>
-      </div>
-      <div class="hero-stats">
-        <div>
-          <div class="hero-stat-number">$243M</div>
-          <div class="hero-stat-label">Assets Under Management</div>
-        </div>
-        <div>
-          <div class="hero-stat-number">12K+</div>
-          <div class="hero-stat-label">CRNAs in Community</div>
-        </div>
-        <div>
-          <div class="hero-stat-number">Weekly</div>
-          <div class="hero-stat-label">Free Insights</div>
-        </div>
-      </div>
+  <div class="hero-wrapper" id="heroWrapper">
+    <!-- Animated background blobs -->
+    <div class="hero-bg">
+      <div class="hero-bg-gradient hero-bg-gradient--teal"></div>
+      <div class="hero-bg-gradient hero-bg-gradient--periwinkle"></div>
+      <div class="hero-bg-gradient hero-bg-gradient--navy"></div>
     </div>
-    <div class="hero-image reveal reveal-delay-2">
-      <div class="hero-image-wrapper">
-        <img src="/Portraits-55.jpg" alt="Leslie Awasom, CRNA and Real Estate Investor" id="heroImage" />
+    <!-- Particle canvas -->
+    <canvas class="hero-particles" id="heroParticles"></canvas>
+    <!-- Mouse-following glow -->
+    <div class="hero-mouse-glow" id="heroMouseGlow"></div>
+
+    <section class="hero container" id="hero">
+      <div class="hero-content">
+        <span class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          By Leslie Awasom, CRNA
+        </span>
+        <h1>The Playbook for CRNAs Who Want <em>It All</em></h1>
+        <p class="hero-description">Over the years, I've learned countless lessons about building wealth, transforming my life, and creating freedom beyond the OR &mdash; lessons I wish someone had shared with me when I was just starting out.</p>
+        <div class="hero-buttons">
+          <a href="#ebook" class="btn btn-primary">
+            Get the Free Ebook
+            <span class="btn-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+          <a href="#about" class="btn btn-outline">Learn My Story</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-number">$274M</div>
+            <div class="hero-stat-label">Assets Under Management</div>
+          </div>
+          <div>
+            <div class="hero-stat-number">500+</div>
+            <div class="hero-stat-label">CRNAs in Community</div>
+          </div>
+          <div>
+            <div class="hero-stat-number">Weekly</div>
+            <div class="hero-stat-label">Free Insights</div>
+          </div>
+        </div>
       </div>
-      <div class="hero-float-card">
-        <div class="float-label">CRNA Turned Investor</div>
-        <div class="float-value">Freedom Beyond the OR</div>
+      <div class="hero-image">
+        <div class="hero-image-wrapper">
+          <img src="/Portraits-55.jpg" alt="Leslie Awasom, CRNA and Real Estate Investor" id="heroImage" />
+        </div>
+        <div class="hero-float-card">
+          <div class="float-label">CRNA Turned Investor</div>
+          <div class="float-value">Freedom Beyond the OR</div>
+        </div>
+        <div class="hero-badge">500+ CRNAs</div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- ==================== EBOOK ==================== -->
   <section class="ebook dark-section" id="ebook">
     <div class="container">
       <div class="ebook-grid">
         <div class="ebook-content reveal">
-          <span class="eyebrow" style="background:rgba(45,138,126,0.15);color:var(--teal-soft)">
+          <span class="eyebrow" style="background:rgba(0,229,160,0.12);color:var(--teal)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z"/></svg>
             Free Download
           </span>
@@ -139,7 +156,7 @@
             </div>
             <button type="submit" class="btn btn-teal form-submit">
               Download the Free Ebook
-              <span class="btn-icon" style="background:rgba(255,255,255,0.15)">
+              <span class="btn-icon" style="background:rgba(21,32,64,0.12)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </span>
             </button>
@@ -182,7 +199,7 @@
               </div>
               <div class="highlight-text">
                 <h4>One life-changing insight</h4>
-                <p>Discoveries from building $243M in real estate assets</p>
+                <p>Discoveries from building $274M in real estate assets</p>
               </div>
             </div>
             <div class="newsletter-highlight">
@@ -250,14 +267,14 @@
             <img src="/Portraits-55.jpg" alt="Leslie Awasom — CRNA, Investor, and Mentor" id="aboutImage" />
           </div>
           <div class="about-accent-card">
-            <div class="accent-number">$243M</div>
+            <div class="accent-number">$274M</div>
             <div class="accent-label">Assets Under Management</div>
           </div>
         </div>
         <div class="about-content reveal reveal-delay-2">
           <span class="eyebrow">For CRNAs, By a CRNA</span>
           <h2>Hi, I'm Leslie Awasom</h2>
-          <p>I'm a CRNA turned Real Estate Investor with $243M in assets under management. Over the years, I've learned countless lessons about building wealth, transforming my life, and creating freedom beyond the OR.</p>
+          <p>I'm a CRNA turned Real Estate Investor with $274M in assets under management. Over the years, I've learned countless lessons about building wealth, transforming my life, and creating freedom beyond the OR.</p>
           <p>Lessons I wish someone had shared with me when I was just starting out. That's exactly why I created The Empowered CRNA &mdash; to give you the roadmap I never had.</p>
           <div class="about-shares">
             <div class="about-share-item">
@@ -266,7 +283,7 @@
             </div>
             <div class="about-share-item">
               <h4>Real Estate</h4>
-              <p>From first property to a $243M portfolio</p>
+              <p>From first property to a $274M portfolio</p>
             </div>
             <div class="about-share-item">
               <h4>Mindset Mastery</h4>
@@ -366,7 +383,7 @@
   <section class="videos dark-section" id="videos">
     <div class="container">
       <div class="videos-header reveal">
-        <span class="eyebrow" style="background:rgba(45,138,126,0.15);color:var(--teal-soft)">
+        <span class="eyebrow" style="background:rgba(0,229,160,0.12);color:var(--teal)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
           Watch &amp; Learn
         </span>
@@ -377,7 +394,6 @@
         <!-- Featured Video -->
         <div class="video-card reveal">
           <div class="video-card-embed">
-            <!-- Replace YOUR_CLOUDFLARE_VIDEO_ID with actual Cloudflare Stream video ID -->
             <div class="video-play-overlay" data-video-id="YOUR_CLOUDFLARE_VIDEO_ID_1">
               <div class="video-play-btn">
                 <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -385,7 +401,7 @@
             </div>
           </div>
           <div class="video-card-info">
-            <h4>How I Went from CRNA to $243M in Real Estate</h4>
+            <h4>How I Went from CRNA to $274M in Real Estate</h4>
             <p>The full story of my transition from the OR to building a real estate empire.</p>
           </div>
         </div>
@@ -443,12 +459,12 @@
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
-          <p class="testimonial-quote">"Leslie's Monday Message completely shifted how I think about my CRNA income. Within six months of following her framework, I closed on my first rental property. This community is the real deal."</p>
+          <p class="testimonial-quote">"Leslie's approach made multifamily investing finally make sense for someone with my schedule. I went from analysis paralysis to my first $75K investment in just 2 months. Best decision I've made for my financial future."</p>
           <div class="testimonial-author">
-            <div class="testimonial-avatar">DR</div>
+            <div class="testimonial-avatar">SM</div>
             <div class="testimonial-author-info">
-              <h4>Danielle Rivera, CRNA</h4>
-              <p>Houston, TX</p>
+              <h4>Sarah M., CRNA</h4>
+              <p>Wealth Clinic Member</p>
             </div>
           </div>
         </div>
@@ -461,12 +477,12 @@
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
-          <p class="testimonial-quote">"I was skeptical at first &mdash; another guru selling a dream. But Leslie's advice is grounded, practical, and specifically tailored for healthcare professionals. The ebook alone was worth more than any financial advisor session I've paid for."</p>
+          <p class="testimonial-quote">"As a fellow CRNA, Leslie understands our unique challenges. His tax strategies alone have saved me a whole lot. The passive income is just a bonus at this point."</p>
           <div class="testimonial-author">
-            <div class="testimonial-avatar">MK</div>
+            <div class="testimonial-avatar">MT</div>
             <div class="testimonial-author-info">
-              <h4>Marcus Kingston, CRNA</h4>
-              <p>Atlanta, GA</p>
+              <h4>Marcus T., CRNA</h4>
+              <p>12 Years Experience</p>
             </div>
           </div>
         </div>
@@ -479,12 +495,12 @@
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
-          <p class="testimonial-quote">"The Monday Message is the only newsletter I actually open every single week. Leslie has this gift of making complex financial concepts feel accessible, and more importantly &mdash; actionable. I've already started my LLC."</p>
+          <p class="testimonial-quote">"Wow!! I'm SO happy I got on zoom tonight with all the incredible leaders here. Thank you!! Is this being recorded? I have learned a TON and need to review please."</p>
           <div class="testimonial-author">
-            <div class="testimonial-avatar">TW</div>
+            <div class="testimonial-avatar">SB</div>
             <div class="testimonial-author-info">
-              <h4>Tamara Whitfield, SRNA</h4>
-              <p>Chicago, IL</p>
+              <h4>Sarah B., CRNA</h4>
+              <p>Wealth Clinic Attendee</p>
             </div>
           </div>
         </div>
@@ -497,12 +513,12 @@
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
-          <p class="testimonial-quote">"As a new grad CRNA, I felt overwhelmed by student loans and the idea of investing seemed impossible. Leslie's ebook broke it down so clearly that I started my first investment within three months of reading it. Genuinely changed my trajectory."</p>
+          <p class="testimonial-quote">"The beauty of this community is they held my hand at every step of the way. I asked questions, I called, I emailed, I texted. I said, &lsquo;Tell me everything.&rsquo; They taught me an abundance mindset. There is beauty in partnership. It's not about competition, it's about collaboration."</p>
           <div class="testimonial-author">
-            <div class="testimonial-avatar">JN</div>
+            <div class="testimonial-avatar">NE</div>
             <div class="testimonial-author-info">
-              <h4>Jordan Nakamura, CRNA</h4>
-              <p>Portland, OR</p>
+              <h4>Dr. Nkem Ezeamama</h4>
+              <p>Community Member</p>
             </div>
           </div>
         </div>
@@ -515,12 +531,12 @@
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
-          <p class="testimonial-quote">"What sets Leslie apart is that she's actually done it. She's not a financial coach who's never been in the trenches. She understands the CRNA grind, the odd hours, the burnout &mdash; and she built her wealth despite all of it. That credibility matters."</p>
+          <p class="testimonial-quote">"A 10000000000/10 session!!! Thank you! The questions were eye-opening, the answers enriching. More conversations about money making strategies and tax optimization would be great."</p>
           <div class="testimonial-author">
-            <div class="testimonial-avatar">AP</div>
+            <div class="testimonial-avatar">IA</div>
             <div class="testimonial-author-info">
-              <h4>Adrienne Pemberton, CRNA</h4>
-              <p>Nashville, TN</p>
+              <h4>Ivie A., CRNA</h4>
+              <p>Wealth Clinic Attendee</p>
             </div>
           </div>
         </div>
@@ -529,12 +545,76 @@
     </div>
   </section>
 
+  <!-- ==================== WEALTH CLINIC CTA ==================== -->
+  <section class="wealth-clinic-cta" id="wealthClinic">
+    <div class="container">
+      <div class="wc-grid">
+        <div class="wc-content reveal">
+          <span class="eyebrow" style="background:rgba(0,229,160,0.12);color:var(--teal)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            Free Monthly Webinar
+          </span>
+          <h2>The Empowered CRNA <em>Wealth Clinic</em></h2>
+          <p>Every third Tuesday at 6:00 PM EST, CRNAs from across the country come together to explore wealth-building strategies, tax optimization, and career growth. One topic. 60-90 minutes. Real talk. No cost, no catch.</p>
+          <div class="wc-features">
+            <div class="wc-feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" width="20" height="20"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Live &amp; interactive Q&amp;A</span>
+            </div>
+            <div class="wc-feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" width="20" height="20"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Lifetime access to recordings</span>
+            </div>
+            <div class="wc-feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" width="20" height="20"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Built specifically for CRNAs</span>
+            </div>
+            <div class="wc-feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" width="20" height="20"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>500+ CRNAs in the community</span>
+            </div>
+          </div>
+          <a href="/webinar.html" class="btn btn-primary btn-lg">
+            Reserve Your Free Seat
+            <span class="btn-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+        <div class="wc-visual reveal reveal-delay-2">
+          <div class="wc-card">
+            <div class="wc-card-header">
+              <div class="wc-live-dot"></div>
+              <span>Next Session</span>
+            </div>
+            <h3>The Empowered CRNA Wealth Clinic</h3>
+            <p class="wc-schedule">Every 3rd Tuesday &bull; 6:00 PM EST</p>
+            <div class="wc-host">
+              <img src="/Portraits-55.jpg" alt="Leslie Awasom" class="wc-host-img" />
+              <div>
+                <strong>With Leslie Awasom</strong>
+                <span>CRNA &bull; $274M AUM</span>
+              </div>
+            </div>
+            <div class="wc-mini-testimonial">
+              <p>&ldquo;A 10000000000/10 session!!! Thank you!&rdquo;</p>
+              <span>&mdash; Ivie A., CRNA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== FOOTER ==================== -->
   <footer class="footer" id="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#" class="nav-logo">Empowered<span>CRNA</span></a>
+          <a href="#" class="nav-logo">
+            <img src="/assets/logos/logo-navy.png" alt="The Empowered CRNA" />
+            <span class="nav-logo-text">The Empowered</span>
+          </a>
           <p>Building wealth, freedom, and a life beyond the OR. For CRNAs, by a CRNA.</p>
           <div class="footer-social">
             <a href="#" aria-label="Instagram">
